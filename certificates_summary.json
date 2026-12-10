@@ -1,0 +1,109 @@
+{
+  "status": "ALL_10_CERTIFICATES_PASSED",
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "total_elapsed_ms": 567729,
+  "w3_cache_entries": 1221,
+  "C01": {
+    "weyl_cases": 4,
+    "k3_8x8_lam_ub": "10529/4225",
+    "edmonds_d45_verified": true
+  },
+  "C02": {
+    "M": 40,
+    "f1_at_1_lo_scaled": 499549,
+    "f1_at_1_hi_scaled": 503385,
+    "four_over_3pi_lo_scaled": 424413
+  },
+  "C03": {
+    "isotropic_identity_terms": 29,
+    "M_gap": 64,
+    "max_gap_ub_scaled": 20899,
+    "gap_under_21_1000": true
+  },
+  "C04": {
+    "checked_exact_pure_states": 6,
+    "parity_and_cov_verified": true
+  },
+  "C05": {
+    "r2_sg_lb_scaled": 622574,
+    "r2_d45_lb_scaled": 580899,
+    "r2_d1_lb_scaled": 588253,
+    "r3_sg_lb_scaled": 733676,
+    "r3_d45_lb_scaled": 599226,
+    "r3_d1_lb_scaled": 618247,
+    "r1loc_d45": "18/25",
+    "r1loc_d1": "73/100"
+  },
+  "C06": {
+    "name": "C06_PureProduct_R_sgn3d",
+    "alpha": "49/100",
+    "weights": [
+      "0/100",
+      "100/100",
+      "0/100"
+    ],
+    "d_match": "4/5",
+    "passed_boxes": 1315640,
+    "pruned_infeas": 57510,
+    "splits": 1373149,
+    "elapsed_ms": 168262
+  },
+  "C07": {
+    "name": "C07_AllGraphs_StarTri_d45",
+    "alpha": "53/100",
+    "weights": [
+      "11/100",
+      "66/100",
+      "23/100"
+    ],
+    "d_match": "4/5",
+    "passed_boxes": 1041959,
+    "pruned_infeas": 9541,
+    "splits": 1051499,
+    "elapsed_ms": 230805
+  },
+  "C08": {
+    "name": "C08_Blossom_Bipartite_d1",
+    "alpha": "54/100",
+    "weights": [
+      "10/100",
+      "72/100",
+      "18/100"
+    ],
+    "d_match": "1/1",
+    "passed_boxes": 642355,
+    "pruned_infeas": 7994,
+    "splits": 650348,
+    "elapsed_ms": 168054
+  },
+  "C09": [
+    {
+      "label": "Product |00> (th=0)",
+      "all_three_pass": true
+    },
+    {
+      "label": "Mixed |00>+|11> (th=0)",
+      "all_three_pass": true
+    },
+    {
+      "label": "Bell |Phi+> (th=pi/4)",
+      "all_three_pass": true
+    },
+    {
+      "label": "Pure product bottleneck",
+      "all_three_pass": true
+    },
+    {
+      "label": "Star+Tri (d=4/5) bottleneck",
+      "all_three_pass": true
+    },
+    {
+      "label": "Blossom (d=1) bottleneck",
+      "all_three_pass": true
+    }
+  ]
+}
