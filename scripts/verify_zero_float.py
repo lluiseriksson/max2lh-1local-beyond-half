@@ -450,9 +450,25 @@ def cert_C05(c00):
     r3_d1  = F(72, 100) * r3_sg_lb + F(18, 100) * F(1, 2)
     assert r3_d45 > F(599, 1000) and r3_d1 > F(618, 1000)
 
-    r1loc_d45 = F(11, 100) * 1 + F(66, 100) * F(3, 4) + F(23, 100) * F(1, 2)
-    r1loc_d1  = F(1, 10)   * 1 + F(72, 100) * F(3, 4) + F(18, 100) * F(1, 2)
-    assert r1loc_d45 == F(72, 100) and r1loc_d1 == F(73, 100)
+    # Pure 1-local PSD term P_i = (I + Z_i)/2 (ratio (1 + f_1(b))/(1 + b) for b in [0,1]):
+    # Note: f_1'(1) = 1 > 3/4, so the ratio dips slightly below 3/4 to ~0.7488 near b ~ 0.96.
+    # (a) 1-line pen-and-paper floor via f_1(b) >= (4/(3pi))*b: (1 + f_1(b))/(1+b) >= (1 + 4/(3pi))/2 > 0.7122!
+    r1loc_sg_penpaper = (1 + c00["four_over_3pi_lo"]) / 2
+    assert r1loc_sg_penpaper > F(7122, 10000)
+    r1loc_d45_pen = F(11, 100) * 1 + F(66, 100) * r1loc_sg_penpaper + F(23, 100) * F(1, 2)
+    r1loc_d1_pen  = F(1, 10)   * 1 + F(72, 100) * r1loc_sg_penpaper + F(18, 100) * F(1, 2)
+    assert r1loc_d45_pen > F(6950, 10000) and r1loc_d1_pen > F(7027, 10000)
+    # (b) Exact-Q 256-bin certification over b in [0, 1]: on [blo, bhi], (1+f_1(b))/(1+b) >= (1+f_1_lb(blo))/(1+bhi)
+    r1loc_sg_1d = F(1)
+    for j in range(256):
+        blo = F(j, 256); bhi = F(j + 1, 256)
+        val = (1 + f1_lb_q(blo, c00["inv_pi_lo"], F1_COEFFS_40)) / (1 + bhi)
+        if val < r1loc_sg_1d:
+            r1loc_sg_1d = val
+    assert r1loc_sg_1d > F(747, 1000)
+    r1loc_d45 = F(11, 100) * 1 + F(66, 100) * r1loc_sg_1d + F(23, 100) * F(1, 2)
+    r1loc_d1  = F(1, 10)   * 1 + F(72, 100) * r1loc_sg_1d + F(18, 100) * F(1, 2)
+    assert r1loc_d45 > F(718, 1000) and r1loc_d1 > F(727, 1000)
     return {
         "r2_sg_lb_scaled": floor_i(r2_sg_lb),
         "r2_d45_lb_scaled": floor_i(r2_d45),
@@ -460,8 +476,12 @@ def cert_C05(c00):
         "r3_sg_lb_scaled": floor_i(r3_sg_lb),
         "r3_d45_lb_scaled": floor_i(r3_d45),
         "r3_d1_lb_scaled": floor_i(r3_d1),
-        "r1loc_d45": str(r1loc_d45),
-        "r1loc_d1": str(r1loc_d1),
+        "r1loc_sg_penpaper_scaled": floor_i(r1loc_sg_penpaper),
+        "r1loc_d45_penpaper_scaled": floor_i(r1loc_d45_pen),
+        "r1loc_d1_penpaper_scaled": floor_i(r1loc_d1_pen),
+        "r1loc_sg_1d_scaled": floor_i(r1loc_sg_1d),
+        "r1loc_d45_scaled": floor_i(r1loc_d45),
+        "r1loc_d1_scaled": floor_i(r1loc_d1),
     }
 
 

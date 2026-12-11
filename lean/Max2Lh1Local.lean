@@ -502,14 +502,16 @@ theorem rank2_mobius_min_on_unit (A B R t S : Int)
     omega
   omega
 
-/-- Exact Rank-2, Rank-3, and 1-Local verified thresholds exceeding 53/100 (d=4/5) and 54/100 (d=1). -/
+/-- Exact Rank-2, Rank-3, and 1-Local verified thresholds exceeding 53/100 (d=4/5) and 54/100 (d=1),
+    using the 1-line pen-and-paper 1-local floor (1 + 4/(3pi))/2 > 7122/10000 (giving 6950/10000 and 7027/10000)
+    and exact-Q 128-bin floor > 745/1000 (giving 7167/10000 and 7264/10000). -/
 theorem arbitrary_rank_thresholds_beat_rank1 :
     (580899 : Int) * 100 > 53 * 1000000 ∧
     (588253 : Int) * 100 > 54 * 1000000 ∧
     (599226 : Int) * 100 > 53 * 1000000 ∧
     (618247 : Int) * 100 > 54 * 1000000 ∧
-    (72 : Int) * 100 > 53 * 100 ∧
-    (73 : Int) * 100 > 54 * 100 := by
+    (6950 : Int) * 100 > 53 * 10000 ∧
+    (7027 : Int) * 100 > 54 * 10000 := by
   decide
 
 /-- Monotone layer lifting theorem: if each layer (P_1, Q_2, Q_3, I_4) achieves ratio >= alpha

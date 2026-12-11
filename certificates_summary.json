@@ -35,8 +35,12 @@
     "r3_sg_lb_scaled": 733676,
     "r3_d45_lb_scaled": 599226,
     "r3_d1_lb_scaled": 618247,
-    "r1loc_d45": "18/25",
-    "r1loc_d1": "73/100"
+    "r1loc_sg_penpaper_scaled": 712206,
+    "r1loc_d45_penpaper_scaled": 695056,
+    "r1loc_d1_penpaper_scaled": 702788,
+    "r1loc_sg_1d_scaled": 747290,
+    "r1loc_d45_scaled": 718211,
+    "r1loc_d1_scaled": 728048
   },
   "C06": {
     "name": "C06_PureProduct_R_sgn3d",
